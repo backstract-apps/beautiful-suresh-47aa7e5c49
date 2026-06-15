@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: beautiful-suresh-47aa7e5c49-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: beautiful-suresh-47aa7e5c49
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: beautiful-suresh-47aa7e5c49-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-2-backstractelb-12e2ce-coll-f8b6fafd4850416da3626a17b0fa92fc/ # e.g. /infallible-naveen-... beautiful-suresh-47aa7e5c49/
+  scaleTargetRef:
+    name: beautiful-suresh-47aa7e5c49-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: beautiful-suresh-47aa7e5c49-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
